@@ -80,6 +80,7 @@ function Click([string]$name, [int]$wait = 1500, [switch]$Last) {
 function Shot([string]$name) {
     if ($proc.HasExited) { "CLOSED with code $($proc.ExitCode)"; Get-Content "$data\logs\sleekhub.log" | Select-Object -Last 40 | Write-Host; throw "SleekHub closed before '$name'" }
     $r = $win.Current.BoundingRectangle; $w = [int]$r.Width; $h = [int]$r.Height
+    if ($w -lt 1 -or $h -lt 1) { if ($name -eq 'update-loading') { 'The update was faster than the picture'; return }; throw "The window was gone before '$name'" }
     $b = New-Object Drawing.Bitmap $w, $h; $g = [Drawing.Graphics]::FromImage($b); $g.CopyFromScreen([int]$r.X, [int]$r.Y, 0, 0, $b.Size); $g.Dispose()
     $b.Save((Join-Path (Resolve-Path $Out) "$name.png"))
     if ($Log) {
