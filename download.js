@@ -2,11 +2,11 @@
   DOWNLOAD ADDRESSES. Fill these in once the files are public, then publish the site again.
   While one is empty, the page says that download is coming soon. Once it has an address, a button appears.
 
-    DOWNLOAD      where SleekOS.exe can be downloaded
+    DOWNLOAD      where SleekHub.exe can be downloaded
     MOD_DOWNLOAD  where the Sleek Host .jar can be downloaded
 
   Use a full https:// address, for example the file's link on a public release page.
-  Or put the file next to index.html and write its name, for example "SleekOS.exe".
+  Or put the file next to index.html and write its name, for example "SleekHub.exe".
 */
 const DOWNLOAD = "";
 const MOD_DOWNLOAD = "";
