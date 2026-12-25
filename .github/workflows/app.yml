@@ -1,0 +1,50 @@
+name: App
+# Builds and tests the Windows app in app/.
+on:
+  push:
+    paths: ['app/**', '.github/workflows/app.yml']
+permissions:
+  contents: read
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults: { run: { working-directory: app, shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: app }
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - name: Tests on real Windows
+        env: { SLEEKHUB_CHANGE_MACHINE: '1' }
+        run: |
+          dotnet test tests/SleekHub.Core.Tests --logger "console;verbosity=minimal"
+          $bad = $LASTEXITCODE
+          dotnet test tests/SleekHub.Windows.Tests --logger "console;verbosity=detailed"
+          exit ($bad + $LASTEXITCODE)
+  app:
+    name: app-${{ matrix.part }}
+    strategy: { fail-fast: false, matrix: { part: [pages, tools, new, update] } }
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults: { run: { working-directory: app, shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: app }
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - name: Build the release exe
+        run: dotnet publish src/SleekHub.App -c Release -r win-x64 -p:PublishSingleFile=true ${{ matrix.part == 'update' && '-p:Version=0.1.0' || '' }} -o out
+      - name: Open the app and look at every page
+        run: ./tools/ui-check.ps1 -Exe out/SleekHub.exe -Out shots -Part ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SleekHub-${{ matrix.part }}
+          path: |
+            app/out/SleekHub.exe
+            app/shots
+          retention-days: 14

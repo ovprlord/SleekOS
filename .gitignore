@@ -1,0 +1,7 @@
+bin/
+obj/
+*.user
+.vs/
+*_wpftmp.csproj
+/app/out/
+/app/shots/

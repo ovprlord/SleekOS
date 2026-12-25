@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="Bg" Color="#F4F6F5"/>
+  <SolidColorBrush x:Key="Sidebar" Color="#EBEFED"/>
+  <SolidColorBrush x:Key="Surface" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="Raised" Color="#F0F3F1"/>
+  <SolidColorBrush x:Key="Hover" Color="#E6EBE8"/>
+  <SolidColorBrush x:Key="Border" Color="#DDE3E0"/>
+  <SolidColorBrush x:Key="BorderStrong" Color="#BFC9C4"/>
+  <SolidColorBrush x:Key="Text" Color="#121715"/>
+  <SolidColorBrush x:Key="Text2" Color="#4A5650"/>
+  <SolidColorBrush x:Key="Text3" Color="#64706A"/>
+  <SolidColorBrush x:Key="Accent" Color="#0E7A3B"/>
+  <SolidColorBrush x:Key="AccentStrong" Color="#12873F"/>
+  <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="AccentSoft" Color="#DDF1E5"/>
+  <SolidColorBrush x:Key="Series1" Color="#12873F"/>
+  <SolidColorBrush x:Key="Series2" Color="#2A78D6"/>
+  <SolidColorBrush x:Key="Warn" Color="#8F5A00"/>
+  <SolidColorBrush x:Key="WarnSoft" Color="#FBF0D9"/>
+  <SolidColorBrush x:Key="Danger" Color="#B3261E"/>
+  <SolidColorBrush x:Key="DangerSoft" Color="#FBE5E3"/>
+  <SolidColorBrush x:Key="Scrim" Color="#80121715"/>
+  <SolidColorBrush x:Key="Chrome" Color="#F4F6F5"/>
+  <SolidColorBrush x:Key="CoverShade" Color="#D9080A09"/>
+</ResourceDictionary>

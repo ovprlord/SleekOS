@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>SleekHub</AssemblyName>
+    <RootNamespace>SleekHub.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\sleekhub.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Skip the tiered JIT warm-up of framework code on start. -->
+    <TieredPGO>false</TieredPGO>
+    <!-- The heap is small, so a background collector thread and spare heap space cost more than they save. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <StartupObject>SleekHub.App.App</StartupObject>
+    <Description>SleekHub</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <!-- Release: one file, nothing to install, and mostly precompiled so it opens quickly. -->
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- Uncompressed on purpose. A compressed exe is unpacked into private memory at every start; this one is mapped from disk and shared. -->
+    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <!--
+    Everything is precompiled into one image, which starts fastest. These parts of .NET are not used by SleekHub, or only here and there, so of them only
+    what the rest calls is precompiled. They are still inside the exe and work the same; that alone saves more than 50 MB.
+  -->
+  <ItemGroup>
+    <BarelyUsed Include="Microsoft.Windows.SDK.NET;Microsoft.VisualBasic.Core;PresentationFramework.Aero;PresentationFramework.AeroLite;PresentationFramework.Classic;PresentationFramework.Fluent;PresentationFramework.Luna;PresentationFramework.Royale;PresentationUI;ReachFramework;System.CodeDom;System.Diagnostics.EventLog;System.Diagnostics.PerformanceCounter;System.DirectoryServices;System.Drawing.Common;System.Formats.Nrbf;System.Formats.Tar;System.Linq.AsyncEnumerable;System.Linq.Queryable;System.Net.HttpListener;System.Net.Mail;System.Net.Quic;System.Net.WebSockets;System.Net.WebSockets.Client;System.Private.DataContractSerialization;System.Private.Windows.GdiPlus;System.Resources.Extensions;System.Security.Cryptography.Pkcs;System.Security.Cryptography.Xml;System.Security.Permissions;System.Text.Encoding.CodePages;System.Threading.Tasks.Dataflow;System.Transactions.Local;UIAutomationClient;UIAutomationClientSideProviders" />
+  </ItemGroup>
+  <Target Name="PrecompileWhatIsUsed" BeforeTargets="_PrepareForReadyToRunCompilation" DependsOnTargets="_ComputeAssembliesToPostprocessOnPublish" Condition="'$(PublishSingleFile)' == 'true'">
+    <!-- An image left by an earlier publish with other settings would be mixed in without a warning, and that exe does not start. -->
+    <RemoveDir Directories="$(IntermediateOutputPath)R2R" />
+    <ItemGroup>
+      <PublishReadyToRunCompositeRoots Include="@(ResolvedFileToPublish->WithMetadataValue('PostprocessAssembly', 'true')->'%(Filename)%(Extension)')" />
+      <PublishReadyToRunCompositeRoots Remove="@(BarelyUsed->'%(Identity).dll')" />
+    </ItemGroup>
+  </Target>
+  <!-- The SDK adds the rewritten files of that list but forgets to take out the originals. -->
+  <Target Name="PublishEachFileOnce" AfterTargets="_PrepareForReadyToRunCompilation"><ItemGroup><ResolvedFileToPublish Remove="@(_ReadyToRunCompositeUnrootedBuildInput)" /></ItemGroup></Target>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+    <ApplicationDefinition Remove="App.xaml" />
+    <Page Include="App.xaml" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <ProjectReference Include="..\SleekHub.Platform\SleekHub.Platform.csproj" />
+    <Resource Include="Assets\sleekhub.ico" />
+    <!-- The Sleek Host mod as released. -->
+    <EmbeddedResource Include="..\..\assets\sleek-host.jar" LogicalName="sleek-host.jar" />
+  </ItemGroup>
+  <!-- The picture library ships a 100 MB debugging file that nobody needs. -->
+  <Target Name="NoNativeSymbols" AfterTargets="ResolvePackageAssets"><ItemGroup><NativeCopyLocalItems Remove="@(NativeCopyLocalItems)" Condition="'%(Extension)' == '.pdb'" /></ItemGroup></Target>
+</Project>

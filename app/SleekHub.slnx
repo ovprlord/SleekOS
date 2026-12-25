@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SleekHub.App/SleekHub.App.csproj" />
+    <Project Path="src/SleekHub.Core/SleekHub.Core.csproj" />
+    <Project Path="src/SleekHub.Platform/SleekHub.Platform.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SleekHub.Core.Tests/SleekHub.Core.Tests.csproj" />
+    <Project Path="tests/SleekHub.Windows.Tests/SleekHub.Windows.Tests.csproj" />
+  </Folder>
+</Solution>

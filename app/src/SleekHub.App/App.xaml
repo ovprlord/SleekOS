@@ -1,0 +1,30 @@
+<Application x:Class="SleekHub.App.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" ShutdownMode="OnExplicitShutdown">
+  <Application.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+    <!-- Index 0 is swapped when the theme changes. -->
+    <ResourceDictionary Source="Themes/Dark.xaml"/>
+    <ResourceDictionary Source="Themes/Icons.xaml"/>
+    <ResourceDictionary Source="Themes/Controls.xaml"/>
+    <ResourceDictionary Source="Views/Shared.xaml"/>
+    <ResourceDictionary Source="Views/Dialogs.xaml"/>
+    <ResourceDictionary Source="Views/Gaming.xaml"/>
+    <ResourceDictionary Source="Views/Extras.xaml"/>
+    <ResourceDictionary Source="Views/Tools.xaml"/>
+    <ResourceDictionary Source="Views/Blocks.xaml"/>
+    <ResourceDictionary Source="Views/CounterStrike.xaml"/>
+    <ResourceDictionary Source="Views/Anime.xaml"/>
+    <ResourceDictionary Source="Views/Pictures.xaml"/>
+    <ResourceDictionary Source="Views/PlayLimits.xaml"/>
+    <ResourceDictionary Source="Views/PlayTogether.xaml"/>
+    <ResourceDictionary Source="Views/MatchPack.xaml"/>
+    <ResourceDictionary Source="Views/WhatChanged.xaml"/>
+    <ResourceDictionary Source="Views/InputTest.xaml"/>
+    <ResourceDictionary Source="Views/Screens.xaml"/>
+    <ResourceDictionary Source="Views/GameNews.xaml"/>
+    <ResourceDictionary Source="Views/KeyConflicts.xaml"/>
+    <ResourceDictionary Source="Views/ModNews.xaml"/>
+    <ResourceDictionary Source="Views/DriveHealth.xaml"/>
+    <ResourceDictionary Source="Views/Series.xaml"/>
+    <ResourceDictionary Source="Views/System.xaml"/>
+    <ResourceDictionary Source="Views/Settings.xaml"/>
+  </ResourceDictionary.MergedDictionaries></ResourceDictionary></Application.Resources>
+</Application>

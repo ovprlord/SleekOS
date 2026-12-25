@@ -33,6 +33,7 @@ About 78 MB, 64-bit. Unzip it and open `SleekHub.exe`. There is nothing to insta
 ## Is it safe?
 
 - SleekHub is not code signed, so Windows SmartScreen will probably warn you the first time. Choose *More info*, then *Run anyway*. Each release lists the SHA-256 of its files, so you can check that yours is the same.
+- You can read the [source code](app). Its closed list of allowed Windows changes is in [`SafetyPolicy.cs`](app/src/SleekHub.Core/Changes/SafetyPolicy.cs).
 - It never touches drivers, Defender, the firewall, Windows Update or anti-cheat.
 - It runs without administrator rights and asks when a change needs them.
 - Most changes to Windows can be undone in the Restore Center. Removing an app and cleaning files cannot, and SleekHub says so first.
@@ -49,6 +50,16 @@ Connections go straight from PC to PC. Some routers and mobile connections block
 
 - CurseForge needs your own free API key. Modrinth works without one.
 - From version 0.18.0, SleekHub looks for new versions once a day and updates when you press Update. Older versions: close SleekHub and replace `SleekHub.exe`. Your data stays.
-- This repository holds the website and the downloads, not the source code.
+
+## Source code
+
+The code is in [`app`](app), with a [technical description](app/README.md) of everything the program can change in Windows. You can read it, build it and change it for yourself. You may not publish it or release your own version. The full terms are in [LICENSE.md](LICENSE.md), and the parts made by others are in [THIRD-PARTY.md](THIRD-PARTY.md).
+
+To build it you need Windows and the .NET 10 SDK:
+
+```
+cd app
+dotnet publish src/SleekHub.App -c Release -r win-x64 -p:PublishSingleFile=true -o out
+```
 
 Not affiliated with or endorsed by Microsoft, Mojang, Valve, Epic Games, Prism Launcher, Modrinth, CurseForge or any other company named here.
