@@ -1,3 +1,5 @@
+<img src="img/logo.png" width="350" height="236" alt="SleekHub">
+
 # SleekHub
 
 A free Windows 11 app for people who play: your games from every launcher in one library, your Minecraft modpacks looked after, and PC clean-up that explains every change before it makes it. No account, no ads, no tracking.

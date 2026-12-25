@@ -8,8 +8,8 @@
   Use a full https:// address, for example the file's link on a public release page.
   Or put the file next to index.html and write its name, for example "SleekHub.exe".
 */
-const DOWNLOAD = "";
-const MOD_DOWNLOAD = "";
+const DOWNLOAD = "https://github.com/ovprlord/SleekHub/releases/latest/download/SleekHub.zip";
+const MOD_DOWNLOAD = "https://github.com/ovprlord/SleekHub/releases/latest/download/sleek-host.jar";
 
 for (const [name, address] of Object.entries({ app: DOWNLOAD, mod: MOD_DOWNLOAD })) {
   if (!address.trim()) continue;
