@@ -20,6 +20,6 @@ for (const [name, address] of Object.entries({ app: DOWNLOAD, mod: MOD_DOWNLOAD 
     button.textContent = place.dataset.label;
     place.querySelector("[data-soon]").replaceWith(button);
     const note = place.querySelector("[data-note]");
-    if (note) note.textContent = note.dataset.note;
+    if (note) note.textContent = note.dataset.noteReady;
   }
 }

@@ -3,21 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SleekOS: your games, modpacks and PC in one Windows app</title>
-<meta name="description" content="A free Windows 11 app for your game library, your Minecraft modpacks and careful PC clean-up. No account, no ads, no tracking.">
+<title>SleekOS - game library, Minecraft pack manager and clean-up tool for Windows 11</title>
+<meta name="description" content="Free Windows 11 program. One library for all your launchers, mod management for Prism and other Minecraft installations, and Windows clean-up you can undo.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="SleekOS">
-<meta property="og:title" content="SleekOS: your games, modpacks and PC in one Windows app">
-<meta property="og:description" content="A free Windows 11 app for your game library, your Minecraft modpacks and careful PC clean-up. No account, no ads, no tracking.">
+<meta property="og:title" content="SleekOS for Windows 11">
+<meta property="og:description" content="One library for all your launchers, mod management for Minecraft, and Windows clean-up you can undo. Free, no account.">
 <meta property="og:url" content="https://ovprlord.github.io/SleekOS/">
 <meta property="og:image" content="https://ovprlord.github.io/SleekOS/img/preview.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0C0F0E" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F4F6F5" media="(prefers-color-scheme: light)">
-<link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="img/icon-64.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="style.css">
 <!-- The download addresses are at the top of this file. -->
@@ -25,252 +20,141 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="page">
 
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="img/icon-64.png" width="28" height="28" alt="">SleekOS</a>
-    <nav aria-label="Sections">
-      <a href="#games">Games</a>
-      <a href="#minecraft">Minecraft</a>
-      <a href="#sleek-host">Sleek Host</a>
-      <a href="#pc">PC tools</a>
-      <a href="#privacy">Privacy</a>
-      <a class="last" href="#download">Download</a>
-    </nav>
+<header class="side">
+  <a class="name" href="#main"><img src="img/icon-180.png" width="40" height="40" alt="">SleekOS</a>
+  <div class="get" data-download="app" data-label="Download 0.17.0">
+    <span class="soon" data-soon>Not released yet</span>
+    <p data-note data-note-ready="Zip, 78 MB. Windows 11, 64-bit.">0.17.0 will be the first public version.</p>
   </div>
+  <nav aria-label="On this page">
+    <a href="#library">Library</a>
+    <a href="#minecraft">Minecraft</a>
+    <a href="#sleek-host">Sleek Host mod</a>
+    <a href="#windows">Windows clean-up</a>
+    <a href="#else">Everything else</a>
+    <a href="#install">Installing</a>
+    <a href="#questions">Questions</a>
+    <a href="#changes">What's new</a>
+  </nav>
 </header>
 
-<main id="main" tabindex="-1">
+<main id="main">
+<h1>Game library, Minecraft mod manager and clean-up tool for Windows 11</h1>
+<p class="lead">SleekOS keeps the games from all your launchers in one place, looks after the mods in your Minecraft instances, and helps you get rid of the parts of Windows you don't use. It's free, there is no account, and it doesn't show ads.</p>
 
-<section class="hero wrap" id="top">
-  <h1>Your games, your modpacks and a tidy&nbsp;PC, in one&nbsp;app.</h1>
-  <div class="intro">
-    <p class="lead">SleekOS is a free Windows 11 app for people who play. It gathers your games, looks after your Minecraft packs, and tells you what a change does before it makes it.</p>
-    <div class="get" data-download="app" data-label="Download SleekOS">
-      <p class="soon" data-soon>Download coming soon</p>
-      <p class="note" data-note="Version 0.17.0 for Windows 11. One file, nothing else to install.">Version 0.17.0 is not public yet. The button will be here once it is.</p>
-    </div>
-  </div>
-  <picture class="shot">
-    <source media="(max-width: 640px)" srcset="img/tools-small.webp" width="724" height="438">
-    <img src="img/tools.webp" width="1353" height="853" fetchpriority="high" alt="The Tools page of SleekOS. A sidebar lists Home, Game Library, Game Launcher and more; the page shows tools for games, such as Free games, Clips and Play limits, and for Minecraft, such as Server maker and Play together.">
-  </picture>
-</section>
+<figure><a href="img/mods.webp"><img src="img/mods.webp" width="1356" height="856" alt="The mods page of a Fabric 1.21.1 instance. A bar at the top says: Finding the bad mod, try 2, at most 3 tries left. Below it are the installed mods, two of them turned off."></a>
+<figcaption>A Prism instance in SleekOS, halfway through finding out which mod crashes it.</figcaption></figure>
 
-<section class="wrap" id="games">
-  <div class="head">
-    <h2>Type a name. Press&nbsp;Enter. Play.</h2>
-    <p>SleekOS looks for games in the launchers you already use and puts them in one library. Anything it misses, you can add by hand.</p>
-  </div>
-  <picture class="shot">
-    <source media="(max-width: 640px)" srcset="img/launcher-small.webp" width="556" height="222">
-    <img src="img/launcher.webp" width="1086" height="222" loading="lazy" alt="Game Launcher: a search box that says “Type a game's name and press Enter to play it”, above two games from different launchers, each with a Play button.">
-  </picture>
-  <div class="launchers">
-    <h3>Where it looks</h3>
-    <ul>
-      <li>Steam</li><li>Epic</li><li>GOG</li><li>Xbox</li><li>EA</li><li>Ubisoft</li><li>Battle.net</li><li>Riot</li><li>Rockstar</li><li>Amazon</li><li>itch.io</li><li>Roblox</li><li>Prism Launcher</li><li>Minecraft</li>
-    </ul>
-  </div>
-  <dl class="facts">
-    <div><dt>On the sofa</dt><dd>Press F11 or the controller's menu button for big covers on the full screen.</dd></div>
-    <div><dt>Save backups</dt><dd>Keep copies of a game's saves and put one back. You confirm the right folder first.</dd></div>
-    <div><dt>Free games</dt><dd>What Epic and Steam give away now, with a reminder if you want one.</dd></div>
-    <div><dt>Playtime</dt><dd>Charts of what you played, weekly limits that only remind you, and your year as a picture.</dd></div>
-  </dl>
-  <div class="pair">
-    <figure>
-      <img class="shot" src="img/crosshair.webp" width="638" height="434" loading="lazy" alt="Crosshair editor with a preview at real size and one four times as big, and sliders for length, thickness and gap.">
-      <figcaption><h3>Counter-Strike crosshairs</h3><p>Paste an old or new code, see it, change it, and get one CS2 takes. SleekOS never touches the running game.</p></figcaption>
-    </figure>
-    <figure>
-      <img class="shot" src="img/gear.webp" width="1078" height="392" loading="lazy" alt="Keyboard test: a drawing of a full keyboard on which the W key is lit.">
-      <figcaption><h3>Test your gear</h3><p>See whether every key, button and stick does its job. Nothing you press is saved.</p></figcaption>
-    </figure>
-  </div>
-  <p class="aside">Shows have a place too: keep one list of the anime and series you follow, with air times and reminders. Continue opens your own streaming service in your own browser. You mark episodes yourself, because the services do not share what you watched.</p>
-</section>
+<h2 id="library">Library</h2>
+<p>SleekOS looks for installed games from Steam, Epic, GOG, Xbox, EA, Ubisoft, Battle.net, Riot, Rockstar, Amazon, itch.io, Roblox, Prism Launcher and the Minecraft Launcher. New installs show up while it is open. Anything it misses can be added by hand, and websites and other programs can be pinned next to your games.</p>
+<p>To start something, type a few letters and press Enter. <kbd>Ctrl</kbd>+<kbd>K</kbd> searches everything in the program, and <kbd>F11</kbd> opens a full-screen view that works with an Xbox controller.</p>
+<p>It also counts playtime, backs up save folders, shows Steam news for the games you own, and lists what Epic and Steam are giving away.</p>
 
-<section class="wrap" id="minecraft">
-  <div class="head">
-    <h2>A modpack broke. Now&nbsp;what?</h2>
-    <p>SleekOS works with your Prism Launcher and Minecraft installations. It finds mods, updates them, and helps when something goes wrong.</p>
-  </div>
-  <div class="story">
-    <picture class="shot">
-      <source media="(max-width: 640px)" srcset="img/bad-mod-small.webp" width="726" height="485">
-      <img src="img/bad-mod.webp" width="1086" height="485" loading="lazy" alt="Finding the bad mod, second try: two of five mods are off for now. Buttons say Start the game, It crashed and It works, above the list of mods.">
-    </picture>
-    <div>
-      <h3>Find the mod that crashes it</h3>
-      <p>SleekOS turns half of the mods off, you start the game and say what happened. It repeats that until one mod is left. The Logs page also names the likely cause of a crash.</p>
-    </div>
-  </div>
-  <div class="story flip">
-    <img class="shot" src="img/will-it-update.webp" width="1086" height="516" loading="lazy" alt="Will it update? Four of five mods are ready for Minecraft 26.4.1, one of them as a beta. Each mod is listed as Ready, Beta only or Cannot tell.">
-    <div>
-      <h3>Know before you update</h3>
-      <p>Pick another Minecraft version and see which of your mods are ready for it. Then make a copy for that version and keep the old one.</p>
-    </div>
-  </div>
-  <dl class="facts">
-    <div><dt>Your own pack</dt><dd>Choose a version and a loader. SleekOS offers only mods that fit and adds the ones they need.</dd></div>
-    <div><dt>Two mod sites</dt><dd>Search Modrinth and CurseForge together, and roll an update back if you dislike it.</dd></div>
-    <div><dt>Server maker</dt><dd>Turn a modpack into a server with a console, players and backups.</dd></div>
-    <div><dt>One file to share</dt><dd>Send a pack as an .mrpack file. Friends import it in Prism Launcher or the Modrinth app.</dd></div>
-  </dl>
-</section>
+<h2 id="minecraft">Minecraft</h2>
+<p>This is the part with the most in it. It works directly on your existing Prism Launcher instances, so nothing has to be imported. Instances from the CurseForge and Modrinth apps and the official launcher's folder work too.</p>
+<ul>
+  <li>Search Modrinth and CurseForge in one list. You only see files that fit the instance, and the mods a mod needs are installed with it.</li>
+  <li>Update one instance or all of them, read what changed first, and go back to the old version if the new one is worse.</li>
+  <li>Find missing and duplicate mods, or mods that use the same key.</li>
+  <li>If the game crashes and the log doesn't say why, <b>Find the bad mod</b> turns half the mods off, asks what happened, and repeats until one is left.</li>
+  <li>Check which of your mods exist for another Minecraft version, then make a copy of the instance for it.</li>
+  <li>Share an instance as an <code>.mrpack</code> file, or compare yours with a friend's.</li>
+  <li>Back up worlds, look at them from above, and turn a pack into a server.</li>
+</ul>
+<figure><a href="img/update.webp"><img loading="lazy" src="img/update.webp" width="1120" height="534" alt="Will it update? Four of five mods are ready for Minecraft 26.4.1, one of them as a beta."></a>
+<figcaption>Checking a 1.21.1 instance against 26.4.1.</figcaption></figure>
 
-<section class="host" id="sleek-host">
-  <div class="wrap">
-    <div class="head">
-      <h2>Your world, open to friends</h2>
-      <p>Sleek Host is our free Minecraft mod. Friends anywhere can join the world you are playing in. No account, no ads, no server to rent.</p>
-    </div>
+<h2 id="sleek-host">Sleek Host</h2>
+<p>Sleek Host is a small mod that lets friends join your singleplayer world over the internet. You use Minecraft's own <i>Open to LAN</i> button, and a window asks whether to share the world. If your router allows it, you get an address that friends add to their server list, and they don't need the mod. If not, you get an invite code, and they need Sleek Host too. You have to allow each person before they can reach your world.</p>
+<p>From 0.17.0, SleekOS adds it to every modpack it fits. If you delete it from a pack it isn't put back, and there is a switch for the whole thing in Settings, Minecraft.</p>
+<p>The connection goes directly between the two PCs. That means nothing to pay for, but also that it can't work everywhere: phone hotspots and some internet providers block direct connections, and then there is no way around it. The mod tells you if yours looks like one of those. An invite contains your IP address, so only send it to people you know.</p>
 
-    <div class="link" role="img" aria-label="Your PC and a friend's PC are connected directly, with nothing in between.">
-      <span class="tile">You</span>
-      <span class="wire"><i></i><b>straight from PC to PC, encrypted</b></span>
-      <span class="tile">Friend</span>
-    </div>
+<h3>Tested versions</h3>
+<p>Each of these started the real game and joined a server through the mod. Versions in between should work but weren't tried one by one.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tested versions">
+<table class="fit">
+<tr><th scope="row">Fabric</th><td>1.14.4, 1.16.5, 1.18.2, 1.20.1, 1.21.1, 1.21.11, 26.4.1</td></tr>
+<tr><th scope="row">Forge</th><td>1.7.10, 1.8.9, 1.12.2, 1.16.5, 1.20.1</td></tr>
+<tr><th scope="row">NeoForge</th><td>1.21.1, 26.4.1</td></tr>
+<tr><th scope="row">Quilt</th><td>1.20.1</td></tr>
+</table></div>
+<div data-download="mod" data-label="Download the mod on its own"><span data-soon></span>
+<p class="small" data-note data-note-ready="One .jar for all four loaders. You don't need this if you use SleekOS.">SleekOS will include it. It will also be available as a separate .jar.</p></div>
 
-    <div class="hostgrid">
-      <div>
-        <h3>How it goes</h3>
-        <ol class="steps">
-          <li>In your world, press Esc, Open to LAN, Start LAN World. A window asks whether to share it.</li>
-          <li>Send your friend what it shows. An address goes into their server list, and they need no mod. With an invite code they need Sleek Host too, and send you a reply to paste.</li>
-          <li>You see who wants in, by name. Nobody reaches your world until you press Allow.</li>
-        </ol>
-        <img class="shot join" src="img/join.webp" width="535" height="258" loading="lazy" alt="A friend invited you: a field to paste the invite in, a Join button, and a button to open Sleek Host as a window of its own.">
-        <h3>In every modpack, unless you say no</h3>
-        <p>New in 0.17.0: SleekOS puts Sleek Host into each of your modpacks where it fits, new ones included, and tells you when it did. Take it out of a pack and it stays out. A switch in Settings, under Minecraft, turns the whole thing off.</p>
-        <h3>When it does not work</h3>
-        <p>Some routers, mobile connections and providers block direct connections. Sleek Host warns you when that looks likely. There is no way around it without a server in between, and we do not run one.</p>
-        <p>An invite holds your internet address, as any direct connection must, so send it only to people you trust. To learn that address, the mod asks two public servers, run by Cloudflare and Google; they see nothing of the game.</p>
-        <p>Everybody needs the same Minecraft version and usually the same mods, and friends can play as long as your world is open.</p>
-        <div class="get" data-download="mod" data-label="Download the mod alone">
-          <p class="soon" data-soon>Mod download coming soon</p>
-          <p class="note" data-note="One .jar for Fabric, Quilt, Forge and NeoForge. SleekOS brings it along already.">You will also be able to get the mod without SleekOS. It is one file for all four loaders.</p>
-        </div>
-      </div>
-      <div class="tested">
-        <table>
-          <caption><strong>Tried in the real game</strong> For each filled square, a test started real Minecraft and joined a real server through the mod.</caption>
-          <thead><tr><th scope="col">Minecraft</th><th scope="col">Fabric</th><th scope="col">Quilt</th><th scope="col">Forge</th><th scope="col">Neo&shy;Forge</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">26.4.1</th><td class="yes"><span>passed</span></td><td><span>not tried</span></td><td><span>not tried</span></td><td class="yes"><span>passed</span></td></tr>
-            <tr><th scope="row">1.21.11</th><td class="yes"><span>passed</span></td><td><span>not tried</span></td><td><span>not tried</span></td><td><span>not tried</span></td></tr>
-            <tr><th scope="row">1.21.1</th><td class="yes"><span>passed</span></td><td><span>not tried</span></td><td><span>not tried</span></td><td class="yes"><span>passed</span></td></tr>
-            <tr><th scope="row">1.20.1</th><td class="yes"><span>passed</span></td><td class="yes"><span>passed</span></td><td class="yes"><span>passed</span></td><td><span>not tried</span></td></tr>
-            <tr><th scope="row">1.18.2</th><td class="yes"><span>passed</span></td><td><span>not tried</span></td><td><span>not tried</span></td><td><span>not tried</span></td></tr>
-            <tr><th scope="row">1.16.5</th><td class="yes"><span>passed</span></td><td><span>not tried</span></td><td class="yes"><span>passed</span></td><td><span>not tried</span></td></tr>
-            <tr><th scope="row">1.14.4</th><td class="yes"><span>passed</span></td><td><span>not tried</span></td><td><span>not tried</span></td><td><span>not tried</span></td></tr>
-            <tr><th scope="row">1.12.2</th><td><span>not tried</span></td><td><span>not tried</span></td><td class="yes"><span>passed</span></td><td><span>not tried</span></td></tr>
-            <tr><th scope="row">1.8.9</th><td><span>not tried</span></td><td><span>not tried</span></td><td class="yes"><span>passed</span></td><td><span>not tried</span></td></tr>
-            <tr><th scope="row">1.7.10</th><td><span>not tried</span></td><td><span>not tried</span></td><td class="yes"><span>passed</span></td><td><span>not tried</span></td></tr>
-          </tbody>
-        </table>
-        <p class="note">SleekOS adds the mod from 1.7.10 on for Forge, 1.14 for Fabric and Quilt, and 1.20.1 for NeoForge. Versions without a square were not tried one by one.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<h2 id="windows">Windows clean-up</h2>
+<p>There are three pages for this: one for startup and background programs, one for preinstalled apps and Windows promotions, and one for files. Every item says what it is, what you lose by turning it off, and how to get it back. Nothing is ticked for you.</p>
+<figure><a href="img/debloater.webp"><img loading="lazy" src="img/debloater.webp" width="1356" height="856" alt="The Windows Debloater page, listing Feedback Hub, tailored suggestions, the advertising ID, the widgets board and game recording, each with a risk label and a Details link."></a></figure>
+<p>This is the complete list of what SleekOS can change in Windows:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Changes to Windows">
+<table>
+<thead><tr><th scope="col">Change</th><th scope="col">Undo</th></tr></thead>
+<tbody>
+<tr><td>Stop a program from starting with Windows</td><td>Yes</td></tr>
+<tr><td>Turn off promotions, widgets, game recording</td><td>Yes</td></tr>
+<tr><td>Set an optional service to start on demand</td><td>Yes</td></tr>
+<tr><td>Turn off an optional Windows feature</td><td>Yes, may need a restart</td></tr>
+<tr><td>Switch the power plan</td><td>Yes</td></tr>
+<tr><td>Start SleekOS with Windows (off by default)</td><td>Yes</td></tr>
+<tr><td>Remove a preinstalled app</td><td><b>No</b>, but SleekOS offers to reinstall it from the Store</td></tr>
+<tr><td>Delete temporary files older than a day</td><td><b>No</b></td></tr>
+</tbody></table></div>
+<p>It doesn't touch drivers, Defender, the firewall, Windows Update, the Store or anti-cheat. It runs without administrator rights and asks through the normal Windows prompt when a change needs them.</p>
+<p>Don't expect more FPS from this. If your PC is short on memory, closing background programs helps. Otherwise you won't notice much.</p>
 
-<section class="wrap" id="pc">
-  <div class="head">
-    <h2>Clean-up that explains itself</h2>
-    <p>Every suggestion says what it does, how risky it is and how to get back. Nothing is ticked for you, and nothing happens until you confirm.</p>
-  </div>
-  <picture class="shot">
-    <source media="(max-width: 640px)" srcset="img/debloater-small.webp" width="656" height="364">
-    <img src="img/debloater.webp" width="1086" height="725" loading="lazy" alt="Windows Debloater: a list of preinstalled apps and promotions, each with a description, a label such as Low risk or Some trade-offs, and a Details link. Nothing is selected.">
-  </picture>
+<h2 id="else">Everything else</h2>
+<dl>
+<dt>Counter-Strike</dt><dd>Reads crosshair codes, including old CS:GO ones, shows them, and converts them for CS2. Keeps copies of your settings and lists your demos. It never touches the running game.</dd>
+<dt>Performance</dt><dd>Graphs for processor, graphics card, memory, disk and network, and a check for which program is slowing things down.</dd>
+<dt>Connection test</dt><dd>Tells you whether lag comes from your Wi-Fi or your provider.</dd>
+<dt>Drives</dt><dd>Health as reported by the drive, what takes up space, duplicate files, and when it will be full.</dd>
+<dt>Keyboard, mouse, controller</dt><dd>A test for every key, button and stick.</dd>
+<dt>Clips and screenshots</dt><dd>Cut and shrink recordings, and see the screenshots of all your games in one place.</dd>
+<dt>Anime and series</dt><dd>One watch list across Crunchyroll, Netflix and others. Opens the service in your browser. Episodes are ticked off by hand, because the services don't share what you've watched.</dd>
+</dl>
 
-  <div class="ledger">
-    <h3 id="changes">Every kind of change it can make to Windows</h3>
-    <p>The list is closed. The app refuses anything that is not on it.</p>
-    <table aria-labelledby="changes">
-      <thead><tr><th scope="col">Change</th><th scope="col">Way back</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Stop an app from starting with Windows</th><td>The exact entry or file is put back</td></tr>
-        <tr><th scope="row">Turn off promotions, widgets or game recording</th><td>The previous setting is put back</td></tr>
-        <tr><th scope="row">Set an optional service to start on demand</th><td>The previous start type is put back</td></tr>
-        <tr><th scope="row">Turn off an optional Windows feature</th><td>Turned on again; may need a restart</td></tr>
-        <tr><th scope="row">Change the power plan</th><td>The previous plan is put back</td></tr>
-        <tr><th scope="row">Start SleekOS with Windows (off by default)</th><td>The same switch</td></tr>
-        <tr class="no"><th scope="row">Remove a preinstalled app</th><td><strong>Cannot be undone.</strong> SleekOS offers to reinstall it from the Store</td></tr>
-        <tr class="no"><th scope="row">Clean temporary files older than a day</th><td><strong>Cannot be undone</strong></td></tr>
-      </tbody>
-    </table>
-  </div>
+<h2 id="install">Installing</h2>
+<ol>
+<li>Download the zip and unpack it.</li>
+<li>Run <code>SleekOS.exe</code>. There is no installer.</li>
+<li>Windows will probably show a blue "Windows protected your PC" box, because the program isn't code signed. Choose <i>More info</i>, then <i>Run anyway</i>. If you'd rather check the file first, its SHA-256 is on the release page.</li>
+</ol>
+<p>To update, close SleekOS and replace the exe. To remove it, undo your changes in the Restore Center if you want them undone, then delete the exe and the folder <code>%LOCALAPPDATA%\SleekOS</code>.</p>
 
-  <div class="story">
-    <img class="shot" src="img/monitor.webp" width="1074" height="278" loading="lazy" alt="Performance Monitor: a graph of memory in use and a graph of network traffic over the last minute.">
-    <div>
-      <h3>See what your PC is doing</h3>
-      <p>Live graphs, the program that slows things down right now, whether lag comes from your Wi-Fi or your provider, and how your drives are doing.</p>
-    </div>
-  </div>
-</section>
+<h2 id="questions">Questions</h2>
+<h3>Does it send anything anywhere?</h3>
+<p>There is no usage tracking and no SleekOS server. It does talk to the sites it gets things from: Modrinth and CurseForge for mods, Steam and Epic for covers and prices, AniList and TVmaze for shows. They see the search and your IP address, like when you visit them in a browser.</p>
+<h3>Why does CurseForge ask for a key?</h3>
+<p>CurseForge gives keys to people, not to programs like this one. It's free: sign in at console.curseforge.com, copy the key and paste it into Settings, Minecraft. Modrinth works without one.</p>
+<h3>Why is there no CPU temperature?</h3>
+<p>Windows only gives that to kernel drivers, and SleekOS doesn't install any. If you run LibreHardwareMonitor with its web server on, SleekOS shows the value from there.</p>
+<h3>Can I use it with a PlayStation controller?</h3>
+<p>Only through Steam or another program that makes it look like an Xbox controller.</p>
+<h3>Will it get me banned?</h3>
+<p>It doesn't inject into games, draw over them, or change anti-cheat files.</p>
 
-<section class="wrap" id="privacy">
-  <div class="head">
-    <h2>What it leaves alone</h2>
-    <p>Safety here is mostly a list of things SleekOS will not do.</p>
-  </div>
-  <div class="split">
-    <div>
-      <h3>Never touched</h3>
-      <ul class="never">
-        <li>Drivers</li><li>Defender and other security software</li><li>Firewall</li><li>Windows Update</li><li>Microsoft Store</li><li>Anti-cheat</li>
-      </ul>
-      <p>Game files are left alone as well. The only exceptions are Minecraft content you manage yourself, and one Counter-Strike practice file if you ask for it. Saves and settings change only when you put back a copy yourself.</p>
-    </div>
-    <div>
-      <h3>Your data stays on your PC</h3>
-      <p>There is no account, no advertising and no usage tracking. Settings, history and covers are in one folder. To remove SleekOS, delete that folder and the app.</p>
-      <p>Some pages need the internet. A mod search goes to Modrinth or CurseForge, for example, and a series search to TVmaze. They see what you look for and, like any website, your internet address. We run no server and receive nothing.</p>
-      <h3>Administrator rights, only when needed</h3>
-      <p>SleekOS runs without them. When a change you confirmed needs them, Windows asks you, that one batch is done, and the rights are gone again.</p>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" id="before">
-  <div class="head">
-    <h2>Before you install</h2>
-    <p>Better to read it here than to find out later.</p>
-  </div>
-  <dl class="know">
-    <div><dt>Windows will probably warn you</dt><dd>SleekOS is not code signed, so Windows SmartScreen shows a warning the first time you open it.</dd></div>
-    <div><dt>CurseForge needs your own key</dt><dd>It is free and comes from CurseForge's developer console. You paste it in once. Modrinth works without one.</dd></div>
-    <div><dt>No promise of more FPS</dt><dd>Closing background work helps a PC that is short of memory or processor time. Otherwise it does little.</dd></div>
-    <div><dt>No processor temperature by itself</dt><dd>Reading it takes a kernel driver, and SleekOS does not install one. It can show the value if you run LibreHardwareMonitor.</dd></div>
-    <div><dt>Servers and your router</dt><dd>For a server from the Server maker, friends outside your home need port forwarding or a tunnel. SleekOS does not change your router or firewall.</dd></div>
-    <div><dt>Controllers</dt><dd>Xbox controllers work, and those that act like one. A PlayStation controller needs Steam or a similar program.</dd></div>
-  </dl>
-</section>
-
-<section class="wrap final" id="download">
-  <img src="img/icon-180.png" width="88" height="88" alt="" loading="lazy">
-  <div>
-    <h2>Get SleekOS</h2>
-    <p>Free, for Windows 11. One file that needs nothing installed.</p>
-  </div>
-  <div class="get" data-download="app" data-label="Download SleekOS">
-    <p class="soon" data-soon>Download coming soon</p>
-    <p class="note" data-note="Version 0.17.0. Not code signed, so Windows may show a warning the first time.">Version 0.17.0 is not public yet. The button will be here once it is.</p>
-  </div>
-</section>
-
-</main>
+<h2 id="changes">What's new</h2>
+<h3>0.17.0</h3>
+<ul>
+<li>Sleek Host is added to every modpack it fits.</li>
+<li>Pasting a friend's invite starts joining straight away.</li>
+<li>The Screenshots page needs much less memory.</li>
+<li>Anime folders on slow network drives no longer freeze the window.</li>
+<li>The power plan is put back correctly when two games are open.</li>
+<li>If you decline the administrator prompt, nothing at all is changed.</li>
+<li>Smaller download, slightly faster start.</li>
+</ul>
+<h3>0.16.0</h3>
+<ul>
+<li>New pages: Counter-Strike, anime, series, screenshots, play limits, drive health, what changed on this PC, gear test, screen check, game news, key conflicts, match a friend.</li>
+<li>Fixed: restoring a backup erased the status of every game.</li>
+</ul>
 
 <footer>
-  <div class="wrap">
-    <p>SleekOS and Sleek Host are independent projects. They are not affiliated with or endorsed by Microsoft, Mojang, Valve, Epic Games, Netflix, Crunchyroll, Prism Launcher, Modrinth, CurseForge or any other company named here. Names and pictures of games and mods belong to their owners.</p>
-    <p>The pictures show SleekOS on a test PC with sample packs. Icons in the app: Lucide. This page sets no cookies and loads nothing from other sites.</p>
-  </div>
+<p>Not affiliated with Microsoft, Mojang, Valve, Epic Games, Netflix, Crunchyroll, Prism Launcher, Modrinth, CurseForge or anyone else mentioned here. Screenshots were taken on a test PC. Icons in the program are from Lucide.</p>
 </footer>
+</main>
+</div>
 </body>
 </html>
