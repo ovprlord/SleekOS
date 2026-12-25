@@ -1,6 +1,6 @@
 # SleekHub
 
-A free Windows 11 app for people who play. It puts the games from all your launchers in one library, manages the mods in your Minecraft instances, and cleans up Windows with changes you can undo. No account, no ads, no tracking.
+A free Windows 11 app for people who play. It puts the games from all your launchers in one library, manages the mods in your Minecraft instances, and cleans up Windows with changes you can undo. Open source, no account, no ads, no tracking.
 
 ### [⬇ Download SleekHub for Windows 11](https://github.com/ovprlord/SleekHub/releases/latest/download/SleekHub.zip)
 
@@ -33,7 +33,7 @@ About 78 MB, 64-bit. Unzip it and open `SleekHub.exe`. There is nothing to insta
 ## Is it safe?
 
 - SleekHub is not code signed, so Windows SmartScreen will probably warn you the first time. Choose *More info*, then *Run anyway*. Each release lists the SHA-256 of its files, so you can check that yours is the same.
-- You can read the [source code](app). Its closed list of allowed Windows changes is in [`SafetyPolicy.cs`](app/src/SleekHub.Core/Changes/SafetyPolicy.cs).
+- It is open source, so anyone can check the [code](app). Its closed list of allowed Windows changes is in [`SafetyPolicy.cs`](app/src/SleekHub.Core/Changes/SafetyPolicy.cs).
 - It never touches drivers, Defender, the firewall, Windows Update or anti-cheat.
 - It runs without administrator rights and asks when a change needs them.
 - Most changes to Windows can be undone in the Restore Center. Removing an app and cleaning files cannot, and SleekHub says so first.
@@ -53,7 +53,11 @@ Connections go straight from PC to PC. Some routers and mobile connections block
 
 ## Source code
 
-The code is in [`app`](app), with a [technical description](app/README.md) of everything the program can change in Windows. You can read it, build it and change it for yourself. You may not publish it or release your own version. The full terms are in [LICENSE.md](LICENSE.md), and the parts made by others are in [THIRD-PARTY.md](THIRD-PARTY.md).
+The code is in [`app`](app), with a [technical description](app/README.md) of everything the program can change in Windows. Pull requests are welcome.
+
+SleekHub is open source: Copyright © 2026 UhmRaf, [GNU General Public License v3.0](LICENSE). You may use, change and share it. If you release your own version, its source code has to be public under the same license. The license covers the code, not the SleekHub name and logo, so give your version its own. SleekHub comes without any warranty.
+
+Parts made by others keep their own licenses, listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 
 To build it you need Windows and the .NET 10 SDK:
 
